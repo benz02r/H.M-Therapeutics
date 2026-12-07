@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { NAV_LINKS } from "../lib/site";
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -12,12 +13,7 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const navLinks = [
-        { name: "Home", path: "/" },
-        { name: "About", path: "/about" },
-        { name: "Services", path: "/services" },
-        { name: "Policy", path: "/policy" }
-    ];
+    const navLinks = NAV_LINKS;
 
     return (
         <header
@@ -31,16 +27,16 @@ export default function Navbar() {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className="hidden md:flex items-center gap-8 text-white font-medium tracking-wide">
+                <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-white font-medium tracking-wide">
                     {navLinks.map((item) => (
                         <Link key={item.name} href={item.path} className="hover:text-accent transition-colors duration-200">
                             {item.name}
                         </Link>
                     ))}
-                    {/* Only Contact/Book is a Button */}
+                    {/* Only Contact is a Button */}
                     <Link href="/contact">
                         <button className="px-6 py-2.5 rounded border border-accent bg-accent text-white hover:bg-transparent hover:text-accent transition-all duration-300">
-                            Book Consultation
+                            Contact Us
                         </button>
                     </Link>
                 </nav>
@@ -60,7 +56,7 @@ export default function Navbar() {
                     ))}
                     <Link href="/contact" onClick={() => setMenuOpen(false)}>
                         <button className="w-full mt-4 px-5 py-3 rounded bg-accent text-white font-semibold">
-                            Book Consultation
+                            Contact Us
                         </button>
                     </Link>
                 </div>
