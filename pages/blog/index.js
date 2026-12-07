@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SEO from "../../components/SEO";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
@@ -26,19 +26,13 @@ export default function Blog() {
 
     return (
         <>
-            <Head>
-                <title>Blog | Soft Tissue Therapy & Lymphatic Drainage Advice | HM Therapeutics Wolverhampton</title>
-                <meta
-                    name="description"
-                    content="Expert advice on soft tissue therapy, manual lymphatic drainage, stretch therapy, chronic pain and stress from HM Therapeutics in Wolverhampton."
-                />
-                <meta name="keywords" content="soft tissue therapy blog, lymphatic drainage advice, chronic pain tips, stretch therapy, stress and burnout, massage wolverhampton" />
-                <meta property="og:title" content="Blog | HM Therapeutics Wolverhampton" />
-                <meta property="og:url" content={`${SITE_URL}/blog`} />
-                <meta property="og:image" content={`${SITE_URL}/images/hero.jpg`} />
-                <link rel="canonical" href={`${SITE_URL}/blog`} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
-            </Head>
+            <SEO
+                title="Blog | Soft Tissue Therapy & Lymphatic Drainage Advice | HM Therapeutics Wolverhampton"
+                description="Expert advice on soft tissue therapy, manual lymphatic drainage, stretch therapy, chronic pain and stress from HM Therapeutics in Wolverhampton."
+                keywords="soft tissue therapy blog, lymphatic drainage advice, chronic pain tips, stretch therapy, stress and burnout, massage wolverhampton"
+                path="/blog"
+                schema={blogSchema}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />

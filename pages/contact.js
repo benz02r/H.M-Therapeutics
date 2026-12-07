@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
@@ -35,19 +35,12 @@ const bookingBoxes = [
 export default function Contact() {
     return (
         <>
-            <Head>
-                <title>Contact Us | Book Your Free Discovery Call | HM Therapeutics Wolverhampton</title>
-                <meta
-                    name="description"
-                    content="Contact HM Therapeutics in Wolverhampton. Book your free discovery call or a soft tissue therapy, manual lymphatic drainage, nervous system reset or stretch therapy treatment."
-                />
-                <meta
-                    name="keywords"
-                    content="book soft tissue therapy wolverhampton, book lymphatic drainage wolverhampton, contact HM Therapeutics, free discovery call, massage near me"
-                />
-                <meta property="og:title" content="Contact Us | HM Therapeutics Wolverhampton" />
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/contact" />
-            </Head>
+            <SEO
+                title="Contact Us | Book Your Free Discovery Call | HM Therapeutics Wolverhampton"
+                description="Contact HM Therapeutics, 86 Darlington Street, Wolverhampton. Book your free discovery call or a soft tissue therapy, manual lymphatic drainage, nervous system reset or stretch therapy treatment."
+                keywords="book soft tissue therapy wolverhampton, book lymphatic drainage wolverhampton, contact HM Therapeutics, free discovery call, massage near me"
+                path="/contact"
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />

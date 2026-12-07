@@ -11,11 +11,11 @@ export default function Footer() {
                 <div className="grid md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
                     <div className="md:col-span-2 flex flex-col items-center md:items-start">
                         <Image
-                            src="/images/logo.png"
+                            src="/images/logo-transparent.png"
                             alt="HM Therapeutics Wolverhampton Logo"
-                            width={120}
-                            height={42}
-                            className="mb-4 opacity-90"
+                            width={800}
+                            height={583}
+                            className="mb-6 h-20 w-auto"
                         />
                         <p className="text-gray-400 font-light leading-relaxed max-w-sm">
                             Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
@@ -46,20 +46,21 @@ const values = [
 export default function About() {
     return (
         <>
-            <Head>
-                <title>About Hanisha | Soft Tissue Therapist Wolverhampton | HM Therapeutics</title>
-                <meta
-                    name="description"
-                    content="Meet Hanisha, founder of HM Therapeutics in Wolverhampton. A soft tissue therapist with a BSc in Biochemistry, specialising in soft tissue therapy, manual lymphatic drainage and stretch therapy."
-                />
-                <meta
-                    name="keywords"
-                    content="soft tissue therapist wolverhampton, manual lymphatic drainage therapist, stretch therapist west midlands, qualified therapist wolverhampton, chronic pain therapist"
-                />
-                <meta property="og:title" content="About Hanisha | Soft Tissue Therapist Wolverhampton | HM Therapeutics" />
-                <meta property="og:description" content="Meet Hanisha, a dedicated soft tissue therapist helping people across the West Midlands get back to doing what they love." />
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/about" />
-            </Head>
+            <SEO
+                title="About Hanisha | Soft Tissue Therapist Wolverhampton | HM Therapeutics"
+                description="Meet Hanisha, founder of HM Therapeutics in Wolverhampton. A soft tissue therapist with a BSc in Biochemistry, specialising in soft tissue therapy, manual lymphatic drainage and stretch therapy."
+                keywords="soft tissue therapist wolverhampton, manual lymphatic drainage therapist, stretch therapist west midlands, qualified therapist wolverhampton, chronic pain therapist"
+                path="/about"
+                image="https://www.hmtherapeutics.co.uk/images/about.jpg"
+                schema={{
+                    "@context": "https://schema.org",
+                    "@type": "Person",
+                    name: "Hanisha",
+                    jobTitle: "Soft Tissue Therapist",
+                    worksFor: { "@type": "Organization", name: "HM Therapeutics", url: "https://www.hmtherapeutics.co.uk" },
+                    url: "https://www.hmtherapeutics.co.uk/about",
+                }}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />

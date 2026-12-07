@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
@@ -158,34 +158,28 @@ export default function Services() {
 
     return (
         <>
-            <Head>
-                <title>Soft Tissue Therapy, Lymphatic Drainage & Stretch Therapy Wolverhampton | HM Therapeutics</title>
-                <meta
-                    name="description"
-                    content="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in Wolverhampton. Treatment for back, neck, knee, foot and TMJ jaw pain. Book your free discovery call."
-                />
-                <meta
-                    name="keywords"
-                    content="soft tissue therapy wolverhampton, manual lymphatic drainage wolverhampton, stretch therapy, nervous system reset, back pain treatment wolverhampton, knee pain massage, TMJ jaw pain treatment, sports massage wolverhampton"
-                />
-
-                {/* Open Graph Tags */}
-                <meta property="og:title" content="Our Treatments | HM Therapeutics Wolverhampton" />
-                <meta property="og:description" content="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in the West Midlands." />
-                <meta property="og:url" content="https://www.hmtherapeutics.co.uk/services" />
-                <meta property="og:type" content="website" />
-                <meta property="og:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-                <meta property="og:site_name" content="HM Therapeutics" />
-                <meta property="og:locale" content="en_GB" />
-
-                {/* Twitter Cards */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Our Treatments | HM Therapeutics" />
-                <meta name="twitter:description" content="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in Wolverhampton." />
-                <meta name="twitter:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/services" />
-            </Head>
+            <SEO
+                title="Soft Tissue Therapy, Lymphatic Drainage & Stretch Therapy Wolverhampton | HM Therapeutics"
+                description="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in Wolverhampton. Treatment for back, neck, knee, foot and TMJ jaw pain. Book your free discovery call."
+                keywords="soft tissue therapy wolverhampton, manual lymphatic drainage wolverhampton, stretch therapy, nervous system reset, back pain treatment wolverhampton, knee pain massage, TMJ jaw pain treatment, sports massage wolverhampton"
+                path="/services"
+                schema={{
+                    "@context": "https://schema.org",
+                    "@type": "ItemList",
+                    name: "HM Therapeutics Treatments",
+                    itemListElement: specialisedServices.map((service, i) => ({
+                        "@type": "ListItem",
+                        position: i + 1,
+                        item: {
+                            "@type": "Service",
+                            name: service.title,
+                            description: service.description,
+                            areaServed: "Wolverhampton, West Midlands",
+                            provider: { "@type": "HealthAndBeautyBusiness", name: "HM Therapeutics", url: "https://www.hmtherapeutics.co.uk" },
+                        },
+                    })),
+                }}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
@@ -218,7 +212,7 @@ export default function Services() {
                 </section>
 
                 {/* Service Category Tabs */}
-                <section className="py-8 bg-white border-b border-gray-100 sticky top-0 md:top-[72px] z-40 shadow-sm">
+                <section className="py-8 bg-white border-b border-gray-100 sticky top-[72px] z-40 shadow-sm">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="flex gap-4 justify-center flex-wrap">
                             <button

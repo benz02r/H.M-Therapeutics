@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
 import CTASection from "../components/CTASection";
-import { ADDRESS, SITE_URL } from "../lib/site";
+import { ADDRESS, MAPS_LINK, SITE_URL } from "../lib/site";
 import Script from "next/script";
 
 const services = [
@@ -53,7 +53,8 @@ export default function Home() {
         "@context": "https://schema.org",
         "@type": "HealthAndBeautyBusiness",
         "name": "HM Therapeutics",
-        "image": `${SITE_URL}/images/logo.png`,
+        "image": `${SITE_URL}/images/og-image.jpg`,
+        "logo": `${SITE_URL}/images/logo.png`,
         "description": "Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in Wolverhampton, West Midlands.",
         "@id": SITE_URL,
         "url": SITE_URL,
@@ -66,39 +67,30 @@ export default function Home() {
             "addressCountry": "GB"
         },
         "priceRange": "££",
+        "hasMap": MAPS_LINK,
+        "makesOffer": ["Soft Tissue Therapy", "Manual Lymphatic Drainage", "Nervous System Reset", "Stretch Therapy"].map((name) => ({
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": name, "areaServed": "Wolverhampton" }
+        })),
         "areaServed": ["Wolverhampton", "West Midlands", "Walsall", "Dudley", "Bilston", "Sedgley"]
+    };
+
+    const websiteSchema = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "HM Therapeutics",
+        "url": SITE_URL
     };
 
     return (
         <>
-            <Head>
-                {/* Optimised Title & Meta for your requested keywords */}
-                <title>Soft Tissue Therapy & Lymphatic Drainage Wolverhampton | HM Therapeutics</title>
-                <meta name="description" content="Wolverhampton soft tissue therapy & manual lymphatic drainage. Expert clinical therapy in the West Midlands for chronic pain, swelling, stress and mobility. Book your free discovery call." />
-                <meta name="keywords" content="soft tissue therapy wolverhampton, manual lymphatic drainage wolverhampton, lymphatic drainage massage west midlands, stretch therapy wolverhampton, nervous system reset, chronic pain therapy, massage near me, sports massage wolverhampton" />
-
-                {/* Open Graph / Social Media Tags */}
-                <meta property="og:title" content="Soft Tissue Therapy & Lymphatic Drainage Wolverhampton | HM Therapeutics" />
-                <meta property="og:description" content="Expert clinical therapy in the West Midlands to enable proactive recovery for demanding lifestyles." />
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/" />
-                <meta property="og:url" content="https://www.hmtherapeutics.co.uk" />
-                <meta property="og:type" content="website" />
-                <meta property="og:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-                <meta property="og:site_name" content="HM Therapeutics" />
-                <meta property="og:locale" content="en_GB" />
-
-                {/* Twitter Cards */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Soft Tissue Therapy & Lymphatic Drainage Wolverhampton | HM Therapeutics" />
-                <meta name="twitter:description" content="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy in Wolverhampton." />
-                <meta name="twitter:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-
-                {/* Inject Local Business Schema JSON-LD */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-                />
-            </Head>
+            <SEO
+                title="Soft Tissue Therapy & Lymphatic Drainage Wolverhampton | HM Therapeutics"
+                description="Wolverhampton soft tissue therapy & manual lymphatic drainage. Expert clinical therapy in the West Midlands for chronic pain, swelling, stress and mobility. Book your free discovery call."
+                keywords="soft tissue therapy wolverhampton, manual lymphatic drainage wolverhampton, lymphatic drainage massage west midlands, stretch therapy wolverhampton, nervous system reset, chronic pain therapy, massage near me, sports massage wolverhampton"
+                path="/"
+                schema={[structuredData, websiteSchema]}
+            />
 
             {/* Mailchimp Connected Sites Script */}
             <Script
@@ -143,6 +135,23 @@ export default function Home() {
                     </motion.div>
                 </motion.section>
 
+                {/* Trust Strip */}
+                <section className="bg-primary text-white border-t border-white/10">
+                    <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        {[
+                            { value: "205+", label: "Happy Clients" },
+                            { value: "BSc", label: "Science Backed Approach" },
+                            { value: "Free", label: "Discovery Call" },
+                            { value: "WV1", label: "Wolverhampton City Centre" },
+                        ].map((item) => (
+                            <div key={item.label}>
+                                <div className="text-2xl md:text-3xl font-serif text-accent">{item.value}</div>
+                                <div className="mt-1 text-[11px] md:text-xs uppercase tracking-widest text-gray-400">{item.label}</div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
                 {/* Services Section */}
                 <section className="py-24 bg-background">
                     <motion.div
@@ -152,8 +161,9 @@ export default function Home() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <h2 className="text-4xl font-serif text-primary mb-4">Our Premium Services</h2>
-                        <div className="w-16 h-1 bg-accent mx-auto"></div>
+                        <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">What We Treat</div>
+                        <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">Our Premium Services</h2>
+                        <div className="w-16 h-[1px] bg-accent mx-auto"></div>
                     </motion.div>
 
                     <motion.div
@@ -172,7 +182,7 @@ export default function Home() {
                         {services.map((service) => (
                             <motion.div
                                 key={service.id}
-                                className="p-8 bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 rounded-sm group flex flex-col items-center text-center"
+                                className="p-8 bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 rounded-sm group flex flex-col items-center text-center"
                                 variants={{
                                     hidden: { opacity: 0, y: 15 },
                                     visible: { opacity: 1, y: 0 },
@@ -186,7 +196,7 @@ export default function Home() {
                                 <h3 className="text-xl font-serif text-primary mb-3">
                                     {service.title}
                                 </h3>
-                                <p className="text-secondary text-sm leading-relaxed">
+                                <p className="text-secondary text-sm font-light leading-relaxed">
                                     {service.description}
                                 </p>
                             </motion.div>

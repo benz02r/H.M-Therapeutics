@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
@@ -98,21 +98,13 @@ export default function Testimonials() {
 
     return (
         <>
-            <Head>
-                <title>Client Testimonials & Reviews | HM Therapeutics Wolverhampton</title>
-                <meta
-                    name="description"
-                    content="Hear from real clients of HM Therapeutics in Wolverhampton. Video testimonials and Google reviews for soft tissue therapy, manual lymphatic drainage and stretch therapy."
-                />
-                <meta name="keywords" content="HM Therapeutics reviews, massage wolverhampton reviews, soft tissue therapy reviews, lymphatic drainage reviews west midlands" />
-                <meta property="og:title" content="Client Testimonials | HM Therapeutics Wolverhampton" />
-                <meta property="og:url" content="https://www.hmtherapeutics.co.uk/testimonials" />
-                <meta property="og:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/testimonials" />
-                {reviewSchema && (
-                    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
-                )}
-            </Head>
+            <SEO
+                title="Client Testimonials & Reviews | HM Therapeutics Wolverhampton"
+                description="Hear from real clients of HM Therapeutics in Wolverhampton. Video testimonials and Google reviews for soft tissue therapy, manual lymphatic drainage and stretch therapy."
+                keywords="HM Therapeutics reviews, massage wolverhampton reviews, soft tissue therapy reviews, lymphatic drainage reviews west midlands"
+                path="/testimonials"
+                schema={reviewSchema}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />

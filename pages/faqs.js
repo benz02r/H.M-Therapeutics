@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CTAButtons from "../components/CTAButtons";
@@ -53,27 +53,13 @@ const steps = [
 export default function FAQs() {
     return (
         <>
-            <Head>
-                <title>FAQs & Booking Policy | HM Therapeutics Wolverhampton</title>
-                <meta
-                    name="description"
-                    content="Answers to common questions about soft tissue therapy, manual lymphatic drainage and stretch therapy at HM Therapeutics Wolverhampton, plus our booking and deposit policy."
-                />
-                <meta
-                    name="keywords"
-                    content="soft tissue therapy FAQs, lymphatic drainage questions, does massage hurt, how often should I get a massage, booking policy wolverhampton"
-                />
-                <meta property="og:title" content="FAQs & Booking Policy | HM Therapeutics Wolverhampton" />
-                <meta property="og:description" content="Everything you need to know before your first treatment with HM Therapeutics." />
-                <meta property="og:url" content="https://www.hmtherapeutics.co.uk/faqs" />
-                <meta property="og:type" content="website" />
-                <meta property="og:image" content="https://www.hmtherapeutics.co.uk/images/hero.jpg" />
-                <meta property="og:site_name" content="HM Therapeutics" />
-                <meta property="og:locale" content="en_GB" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <link rel="canonical" href="https://www.hmtherapeutics.co.uk/faqs" />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            </Head>
+            <SEO
+                title="FAQs & Booking Policy | HM Therapeutics Wolverhampton"
+                description="Answers to common questions about soft tissue therapy, manual lymphatic drainage and stretch therapy at HM Therapeutics Wolverhampton, plus our booking and deposit policy."
+                keywords="soft tissue therapy FAQs, lymphatic drainage questions, does massage hurt, how often should I get a massage, booking policy wolverhampton"
+                path="/faqs"
+                schema={faqSchema}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />

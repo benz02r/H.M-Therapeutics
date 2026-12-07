@@ -1,4 +1,4 @@
-import Head from "next/head";
+import SEO from "../../components/SEO";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
@@ -43,7 +43,7 @@ export default function BlogPost({ post, related }) {
         datePublished: post.date,
         dateModified: post.date,
         mainEntityOfPage: url,
-        image: `${SITE_URL}/images/hero.jpg`,
+        image: `${SITE_URL}/images/og-image.jpg`,
         author: { "@type": "Person", name: "Hanisha", url: `${SITE_URL}/about` },
         publisher: {
             "@type": "Organization",
@@ -54,21 +54,14 @@ export default function BlogPost({ post, related }) {
 
     return (
         <>
-            <Head>
-                <title>{`${post.title} | HM Therapeutics`}</title>
-                <meta name="description" content={post.description} />
-                <meta name="keywords" content={post.keywords} />
-                <meta property="og:title" content={post.title} />
-                <meta property="og:description" content={post.description} />
-                <meta property="og:url" content={url} />
-                <meta property="og:type" content="article" />
-                <meta property="og:image" content={`${SITE_URL}/images/hero.jpg`} />
-                <meta property="og:site_name" content="HM Therapeutics" />
-                <meta property="og:locale" content="en_GB" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <link rel="canonical" href={url} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-            </Head>
+            <SEO
+                title={`${post.title} | HM Therapeutics`}
+                description={post.description}
+                keywords={post.keywords}
+                path={`/blog/${post.slug}`}
+                type="article"
+                schema={articleSchema}
+            />
 
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
