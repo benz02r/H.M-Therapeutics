@@ -4,7 +4,6 @@ import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Image from "next/image";
 import GoogleReviews from "../components/GoogleReviews";
 import { getGoogleReviews } from "../lib/reviews";
 import CTASection from "../components/CTASection";
@@ -133,23 +132,6 @@ export default function Home({ reviews }) {
                     subtitle="Expert clinical therapy in the West Midlands to enable proactive recovery for demanding lifestyles."
                 />
 
-                {/* Trust Strip */}
-                <section className="bg-primary text-white border-t border-white/10">
-                    <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                        {[
-                            { value: "205+", label: "Happy Clients" },
-                            { value: "BSc", label: "Science Backed Approach" },
-                            { value: "Free", label: "Discovery Call" },
-                            { value: "WV1", label: "Wolverhampton City Centre" },
-                        ].map((item) => (
-                            <div key={item.label}>
-                                <div className="text-2xl md:text-3xl font-serif text-accent">{item.value}</div>
-                                <div className="mt-1 text-[11px] md:text-xs uppercase tracking-widest text-gray-400">{item.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
                 {/* Services Section */}
                 <section className="py-16 md:py-24 bg-background">
                     <motion.div
@@ -210,63 +192,6 @@ export default function Home({ reviews }) {
                         >
                             Explore Our Services
                         </Link>
-                    </div>
-                </section>
-
-                {/* Meet Hanisha */}
-                <section className="py-16 md:py-24 bg-white overflow-hidden">
-                    <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 md:gap-20 items-center">
-                        <motion.div
-                            className="relative"
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.8 }}
-                        >
-                            <div className="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[4/5] overflow-hidden rounded-sm shadow-xl">
-                                <Image
-                                    src="/images/about.jpg"
-                                    alt="Hanisha, soft tissue therapist and founder of HM Therapeutics"
-                                    fill
-                                    sizes="(min-width: 768px) 50vw, 100vw"
-                                    quality={70}
-                                    className="object-cover"
-                                />
-                            </div>
-                            <div className="absolute -bottom-6 right-4 md:-right-6 bg-primary text-white px-7 py-5 shadow-xl border-t-2 border-accent">
-                                <div className="text-3xl font-serif text-accent">205+</div>
-                                <div className="text-[11px] uppercase tracking-widest text-gray-300">Happy Clients</div>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.8 }}
-                        >
-                            <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">Meet Your Therapist</div>
-                            <h2 className="text-3xl md:text-4xl font-serif text-primary mb-6">Meet Hanisha</h2>
-                            <div className="space-y-4 text-secondary font-light leading-relaxed">
-                                <p>
-                                    With a BSc in Biochemistry and a clinical, evidence based approach, Hanisha has helped everyone from high
-                                    performing athletes to people living with chronic pain, stress and poor lymphatic health.
-                                </p>
-                                <p>
-                                    We believe people aged 34+ shouldn&apos;t feel like they&apos;re 60 in the prime years of their life.
-                                </p>
-                            </div>
-                            <blockquote className="mt-8 pl-5 border-l-2 border-accent font-serif italic text-lg text-primary">
-                                &ldquo;Let&apos;s get you back to doing what you love, in the way you love to do it.&rdquo;
-                            </blockquote>
-                            <Link
-                                href="/about"
-                                className="mt-10 inline-flex items-center gap-2 text-primary uppercase tracking-widest text-xs font-semibold border-b border-accent pb-1 hover:text-accent transition-colors"
-                            >
-                                Read Hanisha&apos;s Story
-                                <span className="material-icons text-base">arrow_forward</span>
-                            </Link>
-                        </motion.div>
                     </div>
                 </section>
 
