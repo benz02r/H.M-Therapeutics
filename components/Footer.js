@@ -6,7 +6,7 @@ export default function Footer() {
     const links = [...NAV_LINKS, { name: "Contact", path: "/contact" }];
 
     return (
-        <footer className="bg-primary text-white py-12">
+        <footer className="bg-primary text-white pt-16 pb-28 lg:pb-12">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="grid md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
                     <div className="md:col-span-2 flex flex-col items-center md:items-start">

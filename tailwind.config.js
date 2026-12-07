@@ -13,6 +13,15 @@ module.exports = {
         accentHover: "#A88544",
         background: "#FAFAFA", // Off-white for a cleaner look
       },
+      keyframes: {
+        "slow-zoom": {
+          "0%": { transform: "scale(1.08)" },
+          "100%": { transform: "scale(1)" },
+        },
+      },
+      animation: {
+        "slow-zoom": "slow-zoom 12s ease-out forwards",
+      },
       fontFamily: {
         sans: ['var(--font-inter)', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['var(--font-playfair)', 'Playfair Display', 'Georgia', 'serif'],

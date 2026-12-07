@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CTAButtons from "../components/CTAButtons";
 import CTASection from "../components/CTASection";
 import { motion } from "framer-motion";
 
@@ -65,32 +65,13 @@ export default function About() {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                {/* Hero Section */}
-                <section className="relative min-h-[60vh] py-24 bg-[url('/images/about.jpg')] bg-cover bg-center flex items-center justify-center text-center text-white">
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/95"></div>
-                    <motion.div
-                        className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-0"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <motion.div
-                            className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.3 }}
-                        >
-                            Meet Your Therapist
-                        </motion.div>
-                        <h1 className="text-4xl md:text-6xl font-serif text-white leading-tight font-medium">
-                            About HM Therapeutics
-                        </h1>
-                        <p className="mt-6 text-lg md:text-xl text-gray-200 font-light tracking-wide max-w-2xl mx-auto">
-                            Your journey to wellness and healing through expert soft tissue therapy
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </section>
+                <PageHero
+                    image="/images/about.jpg"
+                    imageAlt="HM Therapeutics treatment room in Wolverhampton"
+                    eyebrow="Meet Your Therapist"
+                    title="About HM Therapeutics"
+                    subtitle="Your journey to wellness and healing through expert soft tissue therapy"
+                />
 
                 {/* Main Story Section */}
                 <section className="py-24 bg-background">

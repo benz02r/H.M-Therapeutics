@@ -1,8 +1,8 @@
+import PageHero from "../../components/PageHero";
 import SEO from "../../components/SEO";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import CTAButtons from "../../components/CTAButtons";
 import CTASection from "../../components/CTASection";
 import { posts, getPostBySlug, formatDate } from "../../lib/posts";
 import { SITE_URL } from "../../lib/site";
@@ -66,18 +66,11 @@ export default function BlogPost({ post, related }) {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                <section className="relative min-h-[50vh] py-24 bg-primary flex items-center justify-center text-white text-center">
-                    <div className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-10">
-                        <Link href="/blog" className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold hover:underline">
-                            {post.category}
-                        </Link>
-                        <h1 className="text-3xl md:text-5xl font-serif font-medium mb-6 leading-tight">{post.title}</h1>
-                        <p className="text-sm text-gray-400 uppercase tracking-widest">
-                            By Hanisha · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </div>
-                </section>
+                <PageHero
+                    eyebrow={post.category}
+                    title={post.title}
+                    meta={<>By Hanisha · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}</>}
+                />
 
                 <article className="py-20 bg-white">
                     <div className="max-w-3xl mx-auto px-6 text-secondary font-light leading-relaxed text-lg">

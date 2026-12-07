@@ -1,7 +1,7 @@
+import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CTAButtons from "../components/CTAButtons";
 import CTASection from "../components/CTASection";
 import { motion } from "framer-motion";
 import { faqs, faqSchema } from "../lib/faqs";
@@ -64,30 +64,11 @@ export default function FAQs() {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                {/* Hero Section */}
-                <section className="relative min-h-[50vh] py-24 bg-primary flex items-center justify-center text-white text-center">
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/95"></div>
-                    <motion.div
-                        className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-10"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <motion.div
-                            className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.3 }}
-                        >
-                            Your Questions Answered
-                        </motion.div>
-                        <h1 className="text-4xl md:text-6xl font-serif font-medium mb-6">FAQs</h1>
-                        <p className="text-lg md:text-xl font-light tracking-wide text-gray-300 max-w-2xl mx-auto">
-                            Everything you need to know before your first treatment
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </section>
+                <PageHero
+                    eyebrow="Your Questions Answered"
+                    title="FAQs"
+                    subtitle="Everything you need to know before your first treatment"
+                />
 
                 {/* Key Highlights */}
                 <section className="py-12 bg-white border-b border-gray-100">

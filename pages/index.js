@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
+import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CTAButtons from "../components/CTAButtons";
+import Image from "next/image";
+import GoogleReviews from "../components/GoogleReviews";
+import { getGoogleReviews } from "../lib/reviews";
 import CTASection from "../components/CTASection";
 import { ADDRESS, MAPS_LINK, SITE_URL } from "../lib/site";
 import Script from "next/script";
@@ -47,7 +50,18 @@ const services = [
     },
 ];
 
-export default function Home() {
+export async function getStaticProps() {
+    const reviews = await getGoogleReviews();
+    return { props: { reviews }, revalidate: 86400 };
+}
+
+const steps = [
+    { icon: "call", title: "Free Discovery Call", text: "A relaxed, no obligation chat with Hanisha about what is going on and what you want to get back to." },
+    { icon: "assignment_ind", title: "Initial Consultation", text: "A one hour appointment to assess how you move, understand your history and begin targeted treatment." },
+    { icon: "trending_up", title: "Your Tailored Plan", text: "A clear plan that fits your body, your goals and your lifestyle, so results last." },
+];
+
+export default function Home({ reviews }) {
     // This is the invisible code that tells Google exactly where you are for "Near Me" searches
     const structuredData = {
         "@context": "https://schema.org",
@@ -95,7 +109,7 @@ export default function Home() {
             {/* Mailchimp Connected Sites Script */}
             <Script
                 id="mcjs"
-                strategy="afterInteractive"
+                strategy="lazyOnload"
                 dangerouslySetInnerHTML={{
                     __html: `
             !function(c,h,i,m,p){
@@ -110,30 +124,14 @@ export default function Home() {
             <div className="min-h-screen bg-background text-secondary">
                 <Navbar />
 
-                {/* Hero Section */}
-                <motion.section
-                    className="relative min-h-[85vh] py-24 bg-[url('/images/hero.jpg')] bg-cover bg-center flex items-center justify-center text-center text-white"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1.5 }}
-                >
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/95"></div>
-
-                    <motion.div
-                        className="relative z-10 max-w-4xl px-6 mt-24 md:mt-10"
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <h1 className="text-4xl md:text-6xl font-serif text-white leading-tight font-medium">
-                            Wolverhampton Soft Tissue Therapy &amp; Manual Lymphatic Drainage
-                        </h1>
-                        <p className="mt-6 text-lg md:text-xl text-gray-200 font-light tracking-wide max-w-2xl mx-auto">
-                            Expert clinical therapy in the West Midlands to enable proactive recovery for demanding lifestyles.
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </motion.section>
+                <PageHero
+                    size="lg"
+                    image="/images/hero.jpg"
+                    imageAlt="Hanisha providing soft tissue therapy at HM Therapeutics in Wolverhampton"
+                    eyebrow="HM Therapeutics · Wolverhampton"
+                    title="Wolverhampton Soft Tissue Therapy & Manual Lymphatic Drainage"
+                    subtitle="Expert clinical therapy in the West Midlands to enable proactive recovery for demanding lifestyles."
+                />
 
                 {/* Trust Strip */}
                 <section className="bg-primary text-white border-t border-white/10">
@@ -212,6 +210,106 @@ export default function Home() {
                         </Link>
                     </div>
                 </section>
+
+                {/* Meet Hanisha */}
+                <section className="py-24 bg-white overflow-hidden">
+                    <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 md:gap-20 items-center">
+                        <motion.div
+                            className="relative"
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, margin: "-80px" }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            <div className="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[4/5] overflow-hidden rounded-sm shadow-xl">
+                                <Image
+                                    src="/images/about.jpg"
+                                    alt="Hanisha, soft tissue therapist and founder of HM Therapeutics"
+                                    fill
+                                    sizes="(min-width: 768px) 50vw, 100vw"
+                                    quality={70}
+                                    className="object-cover"
+                                />
+                            </div>
+                            <div className="absolute -bottom-6 right-4 md:-right-6 bg-primary text-white px-7 py-5 shadow-xl border-t-2 border-accent">
+                                <div className="text-3xl font-serif text-accent">205+</div>
+                                <div className="text-[11px] uppercase tracking-widest text-gray-300">Happy Clients</div>
+                            </div>
+                        </motion.div>
+
+                        <motion.div
+                            initial={{ opacity: 0, x: 20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, margin: "-80px" }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">Meet Your Therapist</div>
+                            <h2 className="text-3xl md:text-4xl font-serif text-primary mb-6">Meet Hanisha</h2>
+                            <div className="space-y-4 text-secondary font-light leading-relaxed">
+                                <p>
+                                    With a BSc in Biochemistry and a clinical, evidence based approach, Hanisha has helped everyone from high
+                                    performing athletes to people living with chronic pain, stress and poor lymphatic health.
+                                </p>
+                                <p>
+                                    We believe people aged 34+ shouldn&apos;t feel like they&apos;re 60 in the prime years of their life.
+                                </p>
+                            </div>
+                            <blockquote className="mt-8 pl-5 border-l-2 border-accent font-serif italic text-lg text-primary">
+                                &ldquo;Let&apos;s get you back to doing what you love, in the way you love to do it.&rdquo;
+                            </blockquote>
+                            <Link
+                                href="/about"
+                                className="mt-10 inline-flex items-center gap-2 text-primary uppercase tracking-widest text-xs font-semibold border-b border-accent pb-1 hover:text-accent transition-colors"
+                            >
+                                Read Hanisha&apos;s Story
+                                <span className="material-icons text-base">arrow_forward</span>
+                            </Link>
+                        </motion.div>
+                    </div>
+                </section>
+
+                {/* How It Works */}
+                <section className="py-24 bg-primary text-white relative overflow-hidden">
+                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(197,160,89,0.12),_transparent_60%)]" />
+                    <div className="relative max-w-6xl mx-auto px-6">
+                        <div className="text-center mb-16">
+                            <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">How It Works</div>
+                            <h2 className="text-3xl md:text-4xl font-serif mb-4">Three Simple Steps</h2>
+                            <div className="w-16 h-[1px] bg-accent mx-auto"></div>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-6 md:gap-10">
+                            {steps.map((step, i) => (
+                                <motion.div
+                                    key={step.title}
+                                    className="relative p-8 border border-white/10 bg-white/[0.03] rounded-sm hover:border-accent/50 transition-colors duration-300"
+                                    initial={{ opacity: 0, y: 15 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.12, duration: 0.6 }}
+                                >
+                                    <div className="absolute top-6 right-7 font-serif text-5xl text-white/5">0{i + 1}</div>
+                                    <span className="material-icons text-3xl text-accent mb-5">{step.icon}</span>
+                                    <h3 className="text-xl font-serif mb-3">{step.title}</h3>
+                                    <p className="text-gray-400 font-light text-sm leading-relaxed">{step.text}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Google Reviews (only shown once reviews are available) */}
+                {reviews.reviews.length > 0 && (
+                    <section className="py-24 bg-background">
+                        <div className="max-w-5xl mx-auto px-6">
+                            <div className="text-center mb-12">
+                                <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">Testimonials</div>
+                                <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">What Our Clients Say</h2>
+                                <div className="w-16 h-[1px] bg-accent mx-auto"></div>
+                            </div>
+                            <GoogleReviews data={reviews} limit={3} />
+                        </div>
+                    </section>
+                )}
 
                 <CTASection />
 
