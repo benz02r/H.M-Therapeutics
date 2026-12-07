@@ -1,8 +1,8 @@
+import PageHero from "../../components/PageHero";
 import SEO from "../../components/SEO";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import CTAButtons from "../../components/CTAButtons";
 import CTASection from "../../components/CTASection";
 import { motion } from "framer-motion";
 import { posts, formatDate } from "../../lib/posts";
@@ -37,26 +37,13 @@ export default function Blog() {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                <section className="relative min-h-[50vh] py-24 bg-primary flex items-center justify-center text-white text-center">
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/95"></div>
-                    <motion.div
-                        className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-10"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <div className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold">
-                            Advice & Insights
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-serif font-medium mb-6">The HM Therapeutics Blog</h1>
-                        <p className="text-lg md:text-xl font-light tracking-wide text-gray-300 max-w-2xl mx-auto">
-                            Practical advice on pain, recovery, lymphatic health and feeling your best
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </section>
+                <PageHero
+                    eyebrow="Advice & Insights"
+                    title="The HM Therapeutics Blog"
+                    subtitle="Practical advice on pain, recovery, lymphatic health and feeling your best"
+                />
 
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {sorted.map((post, index) => (

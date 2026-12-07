@@ -1,8 +1,8 @@
 import Link from "next/link";
+import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CTAButtons from "../components/CTAButtons";
 import CTASection from "../components/CTASection";
 import { faqs } from "../lib/faqs";
 import { useState } from "react";
@@ -184,32 +184,11 @@ export default function Services() {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                {/* Hero Section */}
-                <section className="relative min-h-[60vh] py-24 bg-primary flex items-center justify-center text-white text-center">
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/95"></div>
-                    <motion.div
-                        className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-0"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <motion.div
-                            className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.3 }}
-                        >
-                            Professional Therapeutic Services
-                        </motion.div>
-                        <h1 className="text-4xl md:text-6xl font-serif font-medium mb-6">
-                            Our Treatments
-                        </h1>
-                        <p className="text-lg md:text-xl font-light tracking-wide text-gray-300 max-w-2xl mx-auto">
-                            Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy, tailored to you
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </section>
+                <PageHero
+                    eyebrow="Professional Therapeutic Services"
+                    title="Our Treatments"
+                    subtitle="Soft tissue therapy, manual lymphatic drainage, nervous system reset and stretch therapy, tailored to you"
+                />
 
                 {/* Service Category Tabs */}
                 <section className="py-8 bg-white border-b border-gray-100 sticky top-[72px] z-40 shadow-sm">
@@ -244,7 +223,7 @@ export default function Services() {
                     {activeTab === "pain-relief" && (
                         <motion.section
                             key="pain-relief"
-                            className="py-24 bg-background"
+                            className="py-16 md:py-24 bg-background"
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -15 }}
@@ -360,7 +339,7 @@ export default function Services() {
                     {activeTab === "specialised" && (
                         <motion.section
                             key="specialised"
-                            className="py-24 bg-background"
+                            className="py-16 md:py-24 bg-background"
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -15 }}
@@ -377,7 +356,7 @@ export default function Services() {
                                     {specialisedServices.map((service, index) => (
                                         <motion.div
                                             key={service.id}
-                                            className="bg-white border border-gray-100 shadow-sm rounded-sm p-10 hover:shadow-lg transition-shadow duration-300 flex flex-col"
+                                            className="bg-white border border-gray-100 shadow-sm rounded-sm p-7 md:p-10 hover:shadow-lg transition-shadow duration-300 flex flex-col"
                                             initial={{ opacity: 0, y: 15 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: index * 0.1, duration: 0.6 }}
@@ -419,7 +398,7 @@ export default function Services() {
                 </AnimatePresence>
 
                 {/* FAQ Section */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-3xl mx-auto px-6">
                         <div className="text-center mb-16">
                             <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">Frequently Asked Questions</h2>

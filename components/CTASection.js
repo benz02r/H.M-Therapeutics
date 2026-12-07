@@ -6,7 +6,7 @@ export default function CTASection({
     subtitle = "Start with a free, no obligation discovery call and let's build a plan that works for you",
 }) {
     return (
-        <section className="py-24 bg-accent text-white">
+        <section className="py-16 md:py-24 bg-accent text-white">
             <div className="max-w-5xl mx-auto px-6 text-center">
                 <motion.div
                     initial={{ opacity: 0, y: 15 }}

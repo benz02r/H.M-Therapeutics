@@ -9,6 +9,10 @@ export default function Document() {
                 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
                 <link rel="manifest" href="/site.webmanifest" />
                 <meta name="theme-color" content="#1A1A1D" />
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                {/* Icon font: display=block avoids icon names flashing as text while loading */}
+                <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block" />
                 {/* Meta Pixel Code - Note: This is also in _app.js for SPA navigation */}
                 <script
                     dangerouslySetInnerHTML={{

@@ -8,7 +8,7 @@ const FORMSPREE_URL = "https://formspree.io/f/mzbnwvav";
 const emptyForm = { name: "", email: "", phone: "", service: "", message: "" };
 
 const inputClass =
-    "w-full p-4 bg-background border-none focus:ring-1 focus:ring-accent rounded-sm text-sm transition-all text-secondary";
+    "w-full p-4 bg-background border-none focus:ring-1 focus:ring-accent rounded-sm text-base sm:text-sm transition-all text-secondary";
 const labelClass = "block text-xs uppercase tracking-widest text-primary font-semibold mb-2";
 
 /**

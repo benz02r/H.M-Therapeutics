@@ -7,7 +7,7 @@ import { CTA_LINKS } from "../lib/site";
  */
 export default function CTAButtons({ variant = "dark", className = "" }) {
     const base =
-        "inline-block text-center px-6 py-4 uppercase tracking-widest text-xs md:text-sm font-semibold rounded-sm shadow-sm transition-colors duration-300";
+        "w-full sm:w-auto inline-block text-center px-6 py-4 uppercase tracking-widest text-xs md:text-sm font-semibold rounded-sm shadow-sm transition-colors duration-300";
 
     const styles =
         variant === "accent"
@@ -23,7 +23,7 @@ export default function CTAButtons({ variant = "dark", className = "" }) {
               };
 
     return (
-        <div className={`flex flex-col sm:flex-row flex-wrap justify-center gap-4 ${className}`}>
+        <div className={`flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto ${className}`}>
             <Link href={CTA_LINKS.consultation} className={`${base} ${styles.primary}`}>
                 Book Your Consultation
             </Link>

@@ -1,7 +1,7 @@
+import PageHero from "../components/PageHero";
 import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import CTAButtons from "../components/CTAButtons";
 import CTASection from "../components/CTASection";
 import BookingForm from "../components/BookingForm";
 import { motion } from "framer-motion";
@@ -45,40 +45,23 @@ export default function Contact() {
             <div className="min-h-screen bg-background text-secondary font-sans">
                 <Navbar />
 
-                {/* Hero Section */}
-                <section className="relative min-h-[50vh] py-24 bg-[url('/images/hero.jpg')] bg-cover bg-center flex items-center justify-center text-white text-center">
-                    <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary/95"></div>
-                    <motion.div
-                        className="relative z-10 max-w-4xl mx-auto px-6 mt-16 md:mt-10"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                    >
-                        <motion.div
-                            className="inline-block mb-4 text-accent uppercase tracking-[0.2em] text-sm font-semibold"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.3 }}
-                        >
-                            We Are Here to Help
-                        </motion.div>
-                        <h1 className="text-4xl md:text-6xl font-serif font-medium mb-6">Contact Us</h1>
-                        <p className="text-lg md:text-xl font-light tracking-wide text-gray-300 max-w-2xl mx-auto">
-                            Book your free discovery call or your treatment below
-                        </p>
-                        <CTAButtons className="mt-10" />
-                    </motion.div>
-                </section>
+                <PageHero
+                    image="/images/hero.jpg"
+                    imageAlt="HM Therapeutics clinic in Wolverhampton"
+                    eyebrow="We Are Here to Help"
+                    title="Contact Us"
+                    subtitle="Book your free discovery call or your treatment below"
+                />
 
                 {/* Two Booking Boxes */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid lg:grid-cols-2 gap-10">
                             {bookingBoxes.map((box, index) => (
                                 <motion.div
                                     key={box.id}
                                     id={box.id}
-                                    className="scroll-mt-28 bg-white p-10 rounded-sm border border-gray-100 shadow-sm border-t-2 border-t-accent flex flex-col"
+                                    className="scroll-mt-28 bg-white p-6 sm:p-10 rounded-sm border border-gray-100 shadow-sm border-t-2 border-t-accent flex flex-col"
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
@@ -103,7 +86,7 @@ export default function Contact() {
                 </section>
 
                 {/* Visit Us & Map */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid lg:grid-cols-3 gap-10 items-stretch">
                             <motion.div
