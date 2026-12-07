@@ -152,25 +152,6 @@ const specialisedServices = [
     },
 ];
 
-const packages = [
-    {
-        title: "Wellness Package",
-        description: "3 sessions of any treatment",
-        features: ["Choose your preferred treatments", "Valid for 3 months", "Flexible scheduling"],
-    },
-    {
-        title: "Recovery Bundle",
-        description: "5 sessions of any treatment",
-        features: ["Mix and match services", "Valid for 6 months", "Priority booking"],
-        popular: true,
-    },
-    {
-        title: "Athletic Performance",
-        description: "10 sessions and 2 free treatments",
-        features: ["Customised recovery plan", "Valid for 12 months", "Progress tracking"],
-    },
-];
-
 export default function Services() {
     const [openService, setOpenService] = useState(null);
     const [activeTab, setActiveTab] = useState("pain-relief");
@@ -259,16 +240,6 @@ export default function Services() {
                                 }`}
                             >
                                 Specialised Treatments
-                            </button>
-                            <button
-                                onClick={() => setActiveTab("packages")}
-                                className={`px-6 py-3 rounded-sm font-semibold tracking-wide text-sm uppercase transition-colors duration-300 ${
-                                    activeTab === "packages"
-                                        ? "bg-primary text-white"
-                                        : "bg-background text-secondary hover:text-primary border border-gray-100"
-                                }`}
-                            >
-                                Packages & Offers
                             </button>
                         </div>
                     </div>
@@ -451,74 +422,6 @@ export default function Services() {
                         </motion.section>
                     )}
 
-                    {/* Packages */}
-                    {activeTab === "packages" && (
-                        <motion.section
-                            key="packages"
-                            className="py-24 bg-background"
-                            initial={{ opacity: 0, y: 15 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -15 }}
-                            transition={{ duration: 0.5, ease: "easeOut" }}
-                        >
-                            <div className="max-w-6xl mx-auto px-6">
-                                <div className="text-center mb-16">
-                                    <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">Value Packages</h2>
-                                    <div className="w-16 h-[1px] bg-accent mx-auto mb-6"></div>
-                                    <p className="text-lg text-secondary font-light">Save more with our treatment bundles</p>
-                                </div>
-
-                                <div className="grid md:grid-cols-3 gap-8">
-                                    {packages.map((pkg, index) => (
-                                        <motion.div
-                                            key={index}
-                                            className={`relative bg-white rounded-sm p-10 flex flex-col transition-all duration-300 ${
-                                                pkg.popular
-                                                    ? "border border-accent shadow-xl md:-translate-y-4"
-                                                    : "border border-gray-100 shadow-sm hover:shadow-md"
-                                            }`}
-                                            initial={{ opacity: 0, y: 15 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ delay: index * 0.15, duration: 0.6 }}
-                                        >
-                                            {pkg.popular && (
-                                                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                                                    <span className="bg-primary text-white px-4 py-1.5 text-xs tracking-widest uppercase font-semibold">
-                                                        Most Popular
-                                                    </span>
-                                                </div>
-                                            )}
-
-                                            <div className="text-center mb-8 mt-2 pb-8 border-b border-gray-100">
-                                                <h3 className="text-2xl font-serif text-primary mb-3">{pkg.title}</h3>
-                                                <p className="text-secondary font-light text-sm">{pkg.description}</p>
-                                            </div>
-
-                                            <ul className="space-y-4 mb-10 flex-grow">
-                                                {pkg.features.map((feature, idx) => (
-                                                    <li key={idx} className="flex items-start gap-3 text-secondary font-light text-sm">
-                                                        <span className="material-icons text-accent text-sm mt-0.5">check</span>
-                                                        {feature}
-                                                    </li>
-                                                ))}
-                                            </ul>
-
-                                            <Link
-                                                href="/contact"
-                                                className={`block text-center py-4 rounded-sm font-semibold text-xs uppercase tracking-widest transition-colors duration-300 ${
-                                                    pkg.popular
-                                                        ? "bg-primary text-white hover:bg-gray-900 shadow-md"
-                                                        : "bg-background text-primary border border-gray-200 hover:border-primary"
-                                                }`}
-                                            >
-                                                Purchase Package
-                                            </Link>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </div>
-                        </motion.section>
-                    )}
                 </AnimatePresence>
 
                 {/* FAQ Section */}
