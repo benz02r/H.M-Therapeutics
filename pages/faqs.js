@@ -94,7 +94,7 @@ export default function FAQs() {
                 </section>
 
                 {/* FAQ Section */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-4xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"
@@ -129,7 +129,7 @@ export default function FAQs() {
                 </section>
 
                 {/* Booking Policy */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"
@@ -173,7 +173,7 @@ export default function FAQs() {
                 </section>
 
                 {/* What to Expect */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"

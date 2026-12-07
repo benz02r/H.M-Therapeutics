@@ -74,7 +74,7 @@ export default function About() {
                 />
 
                 {/* Main Story Section */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid md:grid-cols-2 gap-16 items-center">
                             {/* Image Section */}
@@ -166,7 +166,7 @@ export default function About() {
                 </section>
 
                 {/* Specialisms Section */}
-                <section className="py-24 bg-primary text-white">
+                <section className="py-16 md:py-24 bg-primary text-white">
                     <div className="max-w-6xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"
@@ -204,7 +204,7 @@ export default function About() {
                 </section>
 
                 {/* Values Section */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-6xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"
@@ -224,7 +224,7 @@ export default function About() {
                             {values.map((value, index) => (
                                 <motion.div
                                     key={index}
-                                    className="bg-background p-10 border border-gray-100 hover:shadow-lg transition-shadow duration-300 text-center flex flex-col items-center"
+                                    className="bg-background p-8 md:p-10 border border-gray-100 hover:shadow-lg transition-shadow duration-300 text-center flex flex-col items-center"
                                     initial={{ opacity: 0, y: 15 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
@@ -242,7 +242,7 @@ export default function About() {
                 </section>
 
                 {/* Mission Section */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-4xl mx-auto px-6 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 15 }}

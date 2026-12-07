@@ -223,7 +223,7 @@ export default function Services() {
                     {activeTab === "pain-relief" && (
                         <motion.section
                             key="pain-relief"
-                            className="py-24 bg-background"
+                            className="py-16 md:py-24 bg-background"
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -15 }}
@@ -339,7 +339,7 @@ export default function Services() {
                     {activeTab === "specialised" && (
                         <motion.section
                             key="specialised"
-                            className="py-24 bg-background"
+                            className="py-16 md:py-24 bg-background"
                             initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -15 }}
@@ -356,7 +356,7 @@ export default function Services() {
                                     {specialisedServices.map((service, index) => (
                                         <motion.div
                                             key={service.id}
-                                            className="bg-white border border-gray-100 shadow-sm rounded-sm p-10 hover:shadow-lg transition-shadow duration-300 flex flex-col"
+                                            className="bg-white border border-gray-100 shadow-sm rounded-sm p-7 md:p-10 hover:shadow-lg transition-shadow duration-300 flex flex-col"
                                             initial={{ opacity: 0, y: 15 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: index * 0.1, duration: 0.6 }}
@@ -398,7 +398,7 @@ export default function Services() {
                 </AnimatePresence>
 
                 {/* FAQ Section */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-3xl mx-auto px-6">
                         <div className="text-center mb-16">
                             <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4">Frequently Asked Questions</h2>

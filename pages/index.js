@@ -151,7 +151,7 @@ export default function Home({ reviews }) {
                 </section>
 
                 {/* Services Section */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <motion.div
                         className="text-center mb-16"
                         initial={{ opacity: 0, y: -15 }}
@@ -165,7 +165,7 @@ export default function Home({ reviews }) {
                     </motion.div>
 
                     <motion.div
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-6"
+                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto px-5 sm:px-6"
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true }}
@@ -180,23 +180,25 @@ export default function Home({ reviews }) {
                         {services.map((service) => (
                             <motion.div
                                 key={service.id}
-                                className="p-8 bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 rounded-sm group flex flex-col items-center text-center"
+                                className="p-6 md:p-8 bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 rounded-sm group flex flex-row md:flex-col items-start md:items-center gap-5 md:gap-0 text-left md:text-center"
                                 variants={{
                                     hidden: { opacity: 0, y: 15 },
                                     visible: { opacity: 1, y: 0 },
                                 }}
                             >
-                                <div className="w-16 h-16 rounded-full bg-background flex items-center justify-center mb-6 group-hover:bg-accent/10 transition-colors duration-300">
-                                    <span className="material-icons text-4xl text-accent">
+                                <div className="w-12 h-12 md:w-16 md:h-16 shrink-0 rounded-full bg-background flex items-center justify-center md:mb-6 group-hover:bg-accent/10 transition-colors duration-300">
+                                    <span className="material-icons text-2xl md:text-4xl text-accent">
                                         {service.icon}
                                     </span>
                                 </div>
-                                <h3 className="text-xl font-serif text-primary mb-3">
+                                <div>
+                                <h3 className="text-lg md:text-xl font-serif text-primary mb-2 md:mb-3">
                                     {service.title}
                                 </h3>
                                 <p className="text-secondary text-sm font-light leading-relaxed">
                                     {service.description}
                                 </p>
+                                </div>
                             </motion.div>
                         ))}
                     </motion.div>
@@ -212,7 +214,7 @@ export default function Home({ reviews }) {
                 </section>
 
                 {/* Meet Hanisha */}
-                <section className="py-24 bg-white overflow-hidden">
+                <section className="py-16 md:py-24 bg-white overflow-hidden">
                     <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 md:gap-20 items-center">
                         <motion.div
                             className="relative"
@@ -269,7 +271,7 @@ export default function Home({ reviews }) {
                 </section>
 
                 {/* How It Works */}
-                <section className="py-24 bg-primary text-white relative overflow-hidden">
+                <section className="py-16 md:py-24 bg-primary text-white relative overflow-hidden">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_rgba(197,160,89,0.12),_transparent_60%)]" />
                     <div className="relative max-w-6xl mx-auto px-6">
                         <div className="text-center mb-16">
@@ -299,7 +301,7 @@ export default function Home({ reviews }) {
 
                 {/* Google Reviews (only shown once reviews are available) */}
                 {reviews.reviews.length > 0 && (
-                    <section className="py-24 bg-background">
+                    <section className="py-16 md:py-24 bg-background">
                         <div className="max-w-5xl mx-auto px-6">
                             <div className="text-center mb-12">
                                 <div className="text-accent uppercase tracking-[0.2em] text-xs font-semibold mb-3">Testimonials</div>

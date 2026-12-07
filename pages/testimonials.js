@@ -88,7 +88,7 @@ export default function Testimonials({ reviews }) {
                 />
 
                 {/* Video Testimonials */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-16"
@@ -121,7 +121,7 @@ export default function Testimonials({ reviews }) {
                 </section>
 
                 {/* Google Reviews */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             className="text-center mb-12"

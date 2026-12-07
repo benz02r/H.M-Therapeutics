@@ -43,7 +43,7 @@ export default function Blog() {
                     subtitle="Practical advice on pain, recovery, lymphatic health and feeling your best"
                 />
 
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {sorted.map((post, index) => (

@@ -72,7 +72,7 @@ export default function BlogPost({ post, related }) {
                     meta={<>By Hanisha · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}</>}
                 />
 
-                <article className="py-20 bg-white">
+                <article className="py-14 md:py-20 bg-white">
                     <div className="max-w-3xl mx-auto px-6 text-secondary font-light leading-relaxed text-lg">
                         {post.content.map((block, i) => (
                             <Block key={i} block={block} />
@@ -93,7 +93,7 @@ export default function BlogPost({ post, related }) {
                     </div>
                 </article>
 
-                <section className="py-20 bg-background">
+                <section className="py-14 md:py-20 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <h2 className="text-2xl md:text-3xl font-serif text-primary mb-10 text-center">More From the Blog</h2>
                         <div className="grid md:grid-cols-3 gap-8">

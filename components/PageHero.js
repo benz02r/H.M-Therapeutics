@@ -42,9 +42,9 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = "
             >
                 {eyebrow && (
                     <div className="inline-flex items-center gap-3 mb-5 text-accent uppercase tracking-[0.25em] text-[11px] sm:text-xs font-semibold">
-                        <span className="h-px w-6 bg-accent/60" />
+                        <span className="hidden sm:block h-px w-6 bg-accent/60" />
                         {eyebrow}
-                        <span className="h-px w-6 bg-accent/60" />
+                        <span className="hidden sm:block h-px w-6 bg-accent/60" />
                     </div>
                 )}
                 <h1 className={`font-serif font-medium text-white ${titleSize}`}>{title}</h1>

@@ -54,14 +54,14 @@ export default function Contact() {
                 />
 
                 {/* Two Booking Boxes */}
-                <section className="py-24 bg-background">
+                <section className="py-16 md:py-24 bg-background">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid lg:grid-cols-2 gap-10">
                             {bookingBoxes.map((box, index) => (
                                 <motion.div
                                     key={box.id}
                                     id={box.id}
-                                    className="scroll-mt-28 bg-white p-10 rounded-sm border border-gray-100 shadow-sm border-t-2 border-t-accent flex flex-col"
+                                    className="scroll-mt-28 bg-white p-6 sm:p-10 rounded-sm border border-gray-100 shadow-sm border-t-2 border-t-accent flex flex-col"
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
@@ -86,7 +86,7 @@ export default function Contact() {
                 </section>
 
                 {/* Visit Us & Map */}
-                <section className="py-24 bg-white">
+                <section className="py-16 md:py-24 bg-white">
                     <div className="max-w-6xl mx-auto px-6">
                         <div className="grid lg:grid-cols-3 gap-10 items-stretch">
                             <motion.div
