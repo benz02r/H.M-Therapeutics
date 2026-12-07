@@ -151,7 +151,7 @@ export default function Contact() {
                                 <div className="relative overflow-hidden rounded-sm h-full min-h-[400px]">
                                     <iframe
                                         title="HM Therapeutics location map"
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2424.7744695219185!2d-2.1303776233156055!3d52.57368967207534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48709bd1eef79f6d%3A0x1184097c0c649f26!2sH.M%20Therapeutics!5e0!3m2!1sen!2suk!4v1732120674006!5m2!1sen!2suk"
+                                        src="https://www.google.com/maps?q=H.M+Therapeutics,+86+Darlington+St,+Wolverhampton+WV1+4EX&output=embed"
                                         width="100%"
                                         height="100%"
                                         style={{ border: 0 }}

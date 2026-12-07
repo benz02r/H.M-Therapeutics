@@ -59,16 +59,11 @@ export default function Home() {
         "url": SITE_URL,
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": `${ADDRESS.building}, ${ADDRESS.street}`,
+            "streetAddress": ADDRESS.street,
             "addressLocality": ADDRESS.town,
             "addressRegion": ADDRESS.region,
             "postalCode": ADDRESS.postcode,
             "addressCountry": "GB"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "52.5737",
-            "longitude": "-2.1304"
         },
         "priceRange": "££",
         "areaServed": ["Wolverhampton", "West Midlands", "Walsall", "Dudley", "Bilston", "Sedgley"]
